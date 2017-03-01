@@ -77,3 +77,4 @@ Getting Results
 In order to get more detailed results, instead of looking at solely accuracy, I looked at accuracy given that the answer was each class respectively.  This gave me a measure of how accurate the algorithm was with each class.
 
 ### 5. Results
+I managed to obtain successful results with this network.  Understandable, the network did a much better job when the number of samples used was low and the number of features was high. (less neutral examples, higher resolution data over time).
