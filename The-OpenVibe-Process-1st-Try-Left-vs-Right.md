@@ -22,5 +22,7 @@ So next we wanna apply a Common Spatial Pattern Trainer to the data. Essentially
 
 
 # **Classifier**
+
 **Training: ** Now that we have CSP'd signal average of N dimensions  at each timepoint, we can run our classifier. Like CSP, this must be trained on data. So, the data was broken up into epoch based on event markers, same as before, band was run through CSP and the signal averaging to maximize difference. Now, our classifier, Linear Discriminate Analysis, will essentially determine the weights of each dimension on the result (i.e. how much each dimension impacts whether it is left or right).
+
 **Testing: ** With the computed weights, any post-CSP data in the future can be fed into the classifier and be reduced to a probability that the user is thinking left vs right. Now, when the script is live, the 59 channels of eeg data can be fed into CSP to maximize class difference, averaged over 4 seconds, and fed into the classifier to spit out one probability at a given point in time.
