@@ -69,3 +69,6 @@ Here is the code for the network:
         print('trainstep' + str(i))
         pred, err = train(finaldata,finalmarks)
         print(err)
+
+### 4. Understanding The Network
+
