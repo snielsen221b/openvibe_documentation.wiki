@@ -72,3 +72,8 @@ Here is the code for the network:
 
 ### 4. Understanding The Network
 
+Getting Results
+
+In order to get more detailed results, instead of looking at solely accuracy, I looked at accuracy given that the answer was each class respectively.  This gave me a measure of how accurate the algorithm was with each class.
+
+### 5. Results
