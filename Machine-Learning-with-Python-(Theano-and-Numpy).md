@@ -24,3 +24,10 @@ In order to do this for each sample in the data I removed the current sample and
 Memory Errors
 
 Since there was around 200,000 samples of data from the 59 electrodes, there was already a lot of numbers in the data.  However, once I started looking over time, the amount of features changed from 59 electrodes to 59 electrodes * number of samples in the checked range.  If I used all samples in this range from .5 seconds to 3 seconds after the marker, it would have been 250 samples.  That would make for a 250*59*200000 large dataset.  My computer couldn't handle this much data, so instead of taking all samples, I took samples at intervals.
+
+
+Intervals
+
+To lower the amount of data in my network, I took intervals of the data compiled at a single timepoints (usually about 100ms intervals), and took intervals over the total number of samples used in general (usually about 500ms).  This lessened the amount of data and also helped to lower the number of neutral samples.  Before adding this process, the network would just guess neutral always, since neutral was so common.  When taking intervals, I saved all non neutral trials regardless of their timepoint.
+
+### 3. Making the Network
