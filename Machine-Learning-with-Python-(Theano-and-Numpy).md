@@ -31,3 +31,41 @@ Intervals
 To lower the amount of data in my network, I took intervals of the data compiled at a single timepoints (usually about 100ms intervals), and took intervals over the total number of samples used in general (usually about 500ms).  This lessened the amount of data and also helped to lower the number of neutral samples.  Before adding this process, the network would just guess neutral always, since neutral was so common.  When taking intervals, I saved all non neutral trials regardless of their timepoint.
 
 ### 3. Making the Network
+
+Theano
+
+Using theano, the network setup was pretty trivial.  All that is necessary is typing out the equations and functions for the cost function, and using that to find the gradients of the weights and bias variable
+
+Here is the code for the network:
+
+    #Declare Theano Symbolics
+    x = T.dmatrix('x')
+    y = T.ivector('y')
+
+    #Initialize weight vector randomly (use shared so they stay the same after the generation)
+    w = theano.shared(rng.randn(feats,num_classes), name="w")
+
+    #Initialize bias vector b
+    b = theano.shared(.01, name="b")
+
+    #construct formulas with Symbolics
+    #p_1 = 1/(1+T.exp(-T.dot(x,w)-b)) #Calculate accuracy prediction
+    #prediction = p_1 > .5
+    sigma = T.nnet.softmax(T.dot(x,w)+b) #SoftMax of the classes
+    prediction = T.argmax(sigma, axis=1) #The most probable class.
+    #xent = -y * T.log(p_1) - (1-y) * T.log(1-p_1)
+    xent = -T.mean(T.log(sigma)[T.arange(y.shape[0]),y])
+    cost = xent.mean() + reg * (w**2).sum() #cost function with regularization
+    gw, gb = T.grad(cost, [w,b]) #Gradient computation
+
+    #Instantiate formulas with theano.function
+    train = theano.function(inputs = [x,y],
+                            outputs = [prediction, cost],
+                            updates = ((w, w- learnrate*gw), (b, b- learnrate*gb)))
+    predict = theano.function(inputs = [x], outputs = prediction)
+
+    #Train
+    for i in range(training_steps):
+        print('trainstep' + str(i))
+        pred, err = train(finaldata,finalmarks)
+        print(err)
