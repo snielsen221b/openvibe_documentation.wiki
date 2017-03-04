@@ -1,0 +1,4 @@
+# Purpose:
+Oftentimes it is helpful to see the data on an actual head rather than just a stream of numbers or a signal. OpenVibe has a visualization box for this purpose called 2D/3D Topography. This will turn electrode values and locations into a 2D or 3D heat map displayed on a scalp . This is useful to visualize voltage differences on a scalp or see the weights of each electrode for algorithms such as CSP (i.e. seeing which electrodes are most important according to CSP).
+# Implementation
+Actually creating a topographic map is much more difficult in practice than in theory. In OpenVibe, both the correctly labeled signals and a configuration file with labels and XYZ coordinates is required. OpenVibe will match the **names** from the Signals and config file in order to determine placement of each signal. **If there are any signal labels that do not appear in the config file, it will not work**. 
