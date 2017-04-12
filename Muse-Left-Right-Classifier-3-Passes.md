@@ -9,7 +9,7 @@ Pre-requisites:
 
 [Openvibe](http://openvibe.inria.fr/downloads/):Used to filter the data
 
-Muse [Research Tools](http://developer.choosemuse.com/research-tools):Used to grab and the Muse data
+[Muse Research Tools](http://developer.choosemuse.com/research-tools):Used to grab and the Muse data
 
 **Step 1.1:**
 Connect the hold down the on button on the Muse headset to set it into pairing mode. Turn on Bluetooth on the desired device and find the muse. Make sure to jot down the name of the Muse on Bluetooth.
@@ -17,6 +17,11 @@ Connect the hold down the on button on the Muse headset to set it into pairing m
 **1.2:**
 Open up a terminal and type in `muse-io --device MUSE_DEVICE_NAME` where MUSE_DEVICE_NAME is the name you jotted down. Depending on the System the name might or might not be in quotes. If it worked, you should see the specs of the muse and connection information. If you have trouble go [here](http://developer.choosemuse.com/research-tools/getting-started).
 
-**1.3:**If that worked, you should be ready to try and export data over lsl. Exit out of the last command (Ctrl C) and type in `muse-io --lsl-eeg MUSE_DEVICE_NAME`. If it worked, you should see a pop-up like before and confirmation that you are streaming over lsl. If you have trouble refer [here](http://developer.choosemuse.com/research-tools/examples).
+**1.3:**
+If that worked, you should be ready to try and export data over lsl. Exit out of the last command (Ctrl C) and type in `muse-io --lsl-eeg MUSE_DEVICE_NAME`. If it worked, you should see a pop-up like before and confirmation that you are streaming over lsl. If you have trouble refer [here](http://developer.choosemuse.com/research-tools/examples).
 
 **1.4:**
+Now that you've struggled through making all that work,you are now successfully send your brain signals over the wifi for everyone to see! Now it's time to grab that signal and import it into Openvibe. In your Openvibe folder, there should be a file named "openvibe-acquisition-server". If you run that, a window should pop up that has boxes named "Driver", "Driver Properties", "Connect", and "Play" (among other things). To correctly grab the data, "Driver" should be set to "Lab Streaming Layer". Once that is set open "Driver Properties" under "Signal Stream" should a appear the name of your Muse Device. If it doesn't, you probably are not properly streaming to lsl and should try the previous steps again. After selecting your Muse device, press "Connect" and then "Play". If it worked, you should see a moving blue bar on the bottom. Your computer is now streaming the signal to your computer port given under the box "Port".
+
+**1.5:**
+Now that the signal is streaming to a computer port, you can grab it in openvibe. In an openvibe scenario, create an Acquisition Client and set the client's port to the port from which the server is streaming (probably 1024). Now if you connect a signal display to the server and run the scenario, you should see your brain data in OpenVibe.
