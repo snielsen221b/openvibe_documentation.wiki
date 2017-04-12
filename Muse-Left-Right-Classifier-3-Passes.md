@@ -31,4 +31,9 @@ Finally, you may want to write the data to a file on your computer. To do that, 
 
 # Step 2:Training CSP and Classifier
 **2.1:**
-In the same style of filtering and training as the pre-recorded data, you will filter and classify the data from the muse. 
+In the same style of filtering and training as the pre-recorded data, you will filter and classify the data from the muse. Refer [here](https://github.com/snielsen221b/openvibe_documentation/wiki/The-OpenVibe-Process-1st-Try-Left-vs-Right) for how to do that. For all experiements, standard CSP was applied to the data for training with a 4 dimensional output matrix. Additionally, all classifier data was epoched into 1 second intervals every 1/16 seconds, squared, averages across the interval, and logarithmically scaled (following the  motorimageryCSP examples).
+**2.2:**
+For the first run using the muse, the data was obtained using the given Lua simulator with subjects both looking left or right and thinking of moving the corresponding hand for the duration that the arrow is on the scree(about 1.5 seconds) for a total of 20 trials each hand. The results were band-passed for 30 - 100 Hz and sent through the aforementioned CSP and Classification. These results turned out very poor as the Cross validation predicted a 100% rate but further testing showed the classifier nearly always predicted right.
+**2.3:**
+For the second run, the recording was redone, this time with the arrow on the screen for 4 seconds and band-passed for 8-30 HZ. This was slightly less unsuccessful with a Cross validation result of 50% meaning it at least trained correctly. The same data was then run again with a frequency band of 30 - 80 Hz and the accuracy jumped to 64%, still below acceptable but better than nothing.
+**2.4:**
