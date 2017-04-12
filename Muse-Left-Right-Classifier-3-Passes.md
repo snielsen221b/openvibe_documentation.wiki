@@ -25,3 +25,6 @@ Now that you've struggled through making all that work,you are now successfully 
 
 **1.5:**
 Now that the signal is streaming to a computer port, you can grab it in openvibe. In an openvibe scenario, create an Acquisition Client and set the client's port to the port from which the server is streaming (probably 1024). Now if you connect a signal display to the server and run the scenario, you should see your brain data in OpenVibe.
+
+**1.6:**
+Finally, you may want to write the data to a file on your computer. To do that, select any of the Openvibe file writers(e.g. generic stream writer) and connect the corresponding arrows. Now when the scenario is run, any data or markers will be saved to a file.
