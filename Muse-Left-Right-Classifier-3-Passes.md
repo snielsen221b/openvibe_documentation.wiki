@@ -27,4 +27,8 @@ Now that you've struggled through making all that work,you are now successfully 
 Now that the signal is streaming to a computer port, you can grab it in openvibe. In an openvibe scenario, create an Acquisition Client and set the client's port to the port from which the server is streaming (probably 1024). Now if you connect a signal display to the server and run the scenario, you should see your brain data in OpenVibe.
 
 **1.6:**
-Finally, you may want to write the data to a file on your computer. To do that, select any of the Openvibe file writers(e.g. generic stream writer) and connect the corresponding arrows. Now when the scenario is run, any data or markers will be saved to a file.
+Finally, you may want to write the data to a file on your computer. To do that, select any of the Openvibe file writers(e.g. generic stream writer) and connect the corresponding arrows. Now when the scenario is run, any data or markers will be saved to a file. Additionally, when recording data, there should be markers in the data that denote the brain states of the individual for training purposes. Openvibe Lua scripting is a good resource to help add markers to data. In the motor imagery CSP example scenario that is included with openvibe, there is a Lua script that is well suited for this experiment's purposes. Copy over the script and graz visualization an it will automatically add markers when ran in conjunction with a file writer.
+
+# Step 2:Training CSP and Classifier
+**2.1:**
+In the same style of filtering and training as the pre-recorded data, you will filter and classify the data from the muse. 
