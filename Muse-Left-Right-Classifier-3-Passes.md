@@ -4,5 +4,7 @@ We were able to get a working left-right classifier (accuracy 95%) with pre-reco
 There are several required steps to connect the MUSE Headband to Openvibe running on student laptops.
 Pre-requisites:
 [LSL](https://github.com/sccn/labstreaminglayer)
+
 [Openvibe](http://openvibe.inria.fr/downloads/)
+
 Muse [Research Tools](http://developer.choosemuse.com/research-tools)
